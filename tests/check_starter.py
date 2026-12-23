@@ -94,11 +94,11 @@ def connect(port: int, process: subprocess.Popen) -> Peer:
 def check_engine(command: str, folder: str, image: str | None) -> None:
     port = free_port()
     with running(program(command, folder, image, port=port)) as process:
-        peers = [connect(port, process) for _ in range(4)]
+        peers: list[Peer] = []
 
-        def expect(seq: int, answer: dict | None, sender: Peer = peers[0]) -> None:
+        def expect(seq: int, answer: dict | None, sender: int = 0) -> None:
             if answer is not None:
-                assert (got := sender.read()) == answer, got
+                assert (got := peers[sender].read()) == answer, got
             for peer in peers:
                 update = peer.read()
                 assert update == {"type": "book_update", "seq": seq, "bids": [], "asks": [], "last_trade": None}, update
@@ -107,12 +107,16 @@ def check_engine(command: str, folder: str, image: str | None) -> None:
             return {"type": "ack", "status": "rejected", "reason": "not_implemented", **fields}
 
         malformed = {"type": "error", "reason": "malformed"}
-        peers[0].send({"type": "reset"})
-        expect(0, None)
+        # A connection can look open before the engine has accepted it. Its answered
+        # reset proves that it has, so later messages reach every connection.
+        for _ in range(4):
+            peers.append(connect(port, process))
+            peers[-1].send({"type": "reset"})
+            expect(0, None)
         peers[0].send({"type": "new_order", "client_id": "b-1", "side": "buy", "price": 10025, "qty": 10})
         expect(1, rejected(**{"for": "new_order"}, client_id="b-1"))
         peers[1].send({"type": "cancel", "order_id": 5000000000})
-        expect(2, rejected(**{"for": "cancel"}, order_id=5000000000), peers[1])
+        expect(2, rejected(**{"for": "cancel"}, order_id=5000000000), sender=1)
         seq = 2
         for bad in (b"hello\n", b"\xff\n", b"[1]\n", b'"reset"\n', b'{"type":"nope"}\n', b'{"type":"new_order"}\n',
                     b'{"type":"cancel","order_id":"1"}\n', b'{"type":"reset","tick":2}\n',
