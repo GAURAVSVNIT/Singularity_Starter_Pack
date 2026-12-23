@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "reset",
+  "type": "object",
+  "properties": {
+    "type": {"const": "reset"},
+    "tick": {"enum": [1, 5, 10]}
+  },
+  "required": ["type"],
+  "additionalProperties": false
+}

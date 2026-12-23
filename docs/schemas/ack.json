@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ack",
+  "type": "object",
+  "properties": {
+    "type": {"const": "ack"},
+    "for": {"enum": ["new_order", "cancel"]},
+    "status": {"enum": ["accepted", "cancelled", "rejected"]},
+    "client_id": {"type": "string", "minLength": 1, "maxLength": 32},
+    "order_id": {"type": "integer"},
+    "remaining": {"type": "integer", "minimum": 1},
+    "reason": {"type": "string"}
+  },
+  "required": ["type", "for", "status"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"for": {"const": "new_order"}}, "required": ["for"]},
+      "then": {
+        "required": ["client_id"],
+        "properties": {
+          "status": {"enum": ["accepted", "rejected"]},
+          "reason": {"enum": ["bad_side", "bad_qty", "bad_price", "off_tick", "duplicate_client_id", "not_implemented"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"for": {"const": "cancel"}}, "required": ["for"]},
+      "then": {
+        "required": ["order_id"],
+        "properties": {
+          "status": {"enum": ["cancelled", "rejected"]},
+          "reason": {"enum": ["unknown_order", "already_filled", "already_cancelled", "not_owner", "not_implemented"]}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"status": {"const": "accepted"}}, "required": ["status"]},
+      "then": {"required": ["order_id"]}
+    },
+    {
+      "if": {"properties": {"status": {"const": "cancelled"}}, "required": ["status"]},
+      "then": {"required": ["remaining"]}
+    },
+    {
+      "if": {"properties": {"status": {"const": "rejected"}}, "required": ["status"]},
+      "then": {"required": ["reason"]},
+      "else": {"properties": {"reason": false}}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "new_order",
+  "type": "object",
+  "properties": {
+    "type": {"const": "new_order"},
+    "client_id": {"type": "string", "minLength": 1, "maxLength": 32},
+    "side": {"enum": ["buy", "sell"]},
+    "price": {"type": "integer", "minimum": 1},
+    "qty": {"type": "integer", "minimum": 1},
+    "order_type": {"enum": ["limit", "market"]}
+  },
+  "required": ["type", "client_id", "side", "qty"],
+  "additionalProperties": false,
+  "if": {"properties": {"order_type": {"const": "market"}}, "required": ["order_type"]},
+  "else": {"required": ["price"]}
+}

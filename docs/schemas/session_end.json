@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "session_end",
+  "type": "object",
+  "properties": {
+    "type": {"const": "session_end"},
+    "pnl": {"type": "integer"},
+    "inventory": {"type": "integer"},
+    "penalty": {"type": "integer", "minimum": 0}
+  },
+  "required": ["type", "pnl", "inventory", "penalty"],
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "step",
+  "type": "object",
+  "properties": {
+    "type": {"const": "step"},
+    "n": {"type": "integer", "minimum": 0},
+    "t_ms": {"type": "integer", "minimum": 0},
+    "inventory": {"type": "integer"},
+    "cash": {"type": "integer"}
+  },
+  "required": ["type", "n", "t_ms", "inventory", "cash"],
+  "additionalProperties": false
+}

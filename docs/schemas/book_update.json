@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "book_update",
+  "type": "object",
+  "properties": {
+    "type": {"const": "book_update"},
+    "seq": {"type": "integer", "minimum": 0},
+    "bids": {"$ref": "#/$defs/levels"},
+    "asks": {"$ref": "#/$defs/levels"},
+    "last_trade": {"type": ["integer", "null"], "minimum": 1}
+  },
+  "required": ["type", "seq", "bids", "asks", "last_trade"],
+  "additionalProperties": false,
+  "$defs": {
+    "levels": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "array",
+        "items": {"type": "integer", "minimum": 1},
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  }
+}

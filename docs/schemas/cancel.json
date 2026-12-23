@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cancel",
+  "type": "object",
+  "properties": {
+    "type": {"const": "cancel"},
+    "order_id": {"type": "integer"}
+  },
+  "required": ["type", "order_id"],
+  "additionalProperties": false
+}

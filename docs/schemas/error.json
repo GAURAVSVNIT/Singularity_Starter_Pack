@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "error",
+  "type": "object",
+  "properties": {
+    "type": {"const": "error"},
+    "reason": {"enum": ["malformed"]}
+  },
+  "required": ["type", "reason"],
+  "additionalProperties": false
+}

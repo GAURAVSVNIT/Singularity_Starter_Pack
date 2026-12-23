@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cancelled",
+  "type": "object",
+  "properties": {
+    "type": {"const": "cancelled"},
+    "order_id": {"type": "integer"},
+    "remaining": {"type": "integer", "minimum": 1},
+    "reason": {"enum": ["market_unfilled"]}
+  },
+  "required": ["type", "order_id", "remaining", "reason"],
+  "additionalProperties": false
+}

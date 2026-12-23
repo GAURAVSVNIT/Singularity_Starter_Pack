@@ -23,6 +23,7 @@ logic: that part has to be your own work.
 |---|---|
 | `data/`, `backtester/`, `exchange/`, `bots/`, `research/` | One folder per component, each with a README to fill in |
 | `starters/python`, `r`, `cpp`, `rust` | The same small programs in each language |
+| `docs/` | The two specs your programs must follow |
 | `horizon.yaml` | Tells Event Horizon how to run your programs |
 | `VALIDATION.md` | The validation log |
 
@@ -54,19 +55,19 @@ Then move each program into its component folder, update the paths in `horizon.y
 and the Dockerfile, and delete the languages you do not use, here and in
 `.github/workflows/ci.yml`.
 
-### Check your setup
+### Try them
 
-    pip install git+https://github.com/GAURAVSVNIT/Singularity_Genesis@f7e89d48a78a9d1c4ebde8fb848b267f6843d3c6
-    horizon test --check-manifest
-    python tests/check_starter.py horizon.yaml
+In Python, from the repo root. The engine keeps running until you press Ctrl+C.
 
-The last command checks the untouched starter programs, so it stops passing once you
-write your own.
+    python starters/python/strategy.py --data prices.csv --out weights.csv
+    python starters/python/engine.py --port 9000
+
+The bot needs a market simulator to connect to, so it does nothing useful on its own.
 
 ## Specs
 
-- [Contract 2: the exchange protocol](https://github.com/GAURAVSVNIT/Singularity_Genesis/blob/main/docs/contract2_v1.md)
-- [Backtester rules and command](https://github.com/GAURAVSVNIT/Singularity_Genesis/blob/main/docs/backtester_spec_v1.md)
+- [Contract 2: the exchange protocol](docs/contract2_v1.md)
+- [Backtester rules and command](docs/backtester_spec_v1.md)
 
 ---
 

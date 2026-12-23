@@ -1,6 +1,5 @@
 # How Event Horizon builds and runs your programs. Keep every {field}: Event
 # Horizon fills them in. Commands run from the repo root, inside your Docker image.
-# Check this file with: horizon test --check-manifest
 team: team-07
 languages: [cpp]
 build: docker build -t {image} -f starters/cpp/Dockerfile .

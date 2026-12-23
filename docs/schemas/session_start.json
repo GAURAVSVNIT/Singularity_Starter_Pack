@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "session_start",
+  "type": "object",
+  "properties": {
+    "type": {"const": "session_start"},
+    "session": {"type": "string", "minLength": 1},
+    "tick": {"enum": [1, 5, 10]},
+    "steps": {"type": "integer", "minimum": 1},
+    "step_ms": {"type": "integer", "minimum": 1},
+    "max_inventory": {"type": "integer", "minimum": 1},
+    "max_msgs_per_step": {"type": "integer", "minimum": 1}
+  },
+  "required": ["type", "session", "tick", "steps", "step_ms", "max_inventory", "max_msgs_per_step"],
+  "additionalProperties": false
+}

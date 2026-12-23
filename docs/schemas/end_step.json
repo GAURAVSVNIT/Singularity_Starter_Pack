@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "end_step",
+  "type": "object",
+  "properties": {
+    "type": {"const": "end_step"},
+    "n": {"type": "integer", "minimum": 0}
+  },
+  "required": ["type", "n"],
+  "additionalProperties": false
+}
