@@ -1,0 +1,14 @@
+# How Event Horizon builds and runs your programs. Keep every {field}: Event
+# Horizon fills them in. Commands run from the repo root, inside your Docker image.
+# Check this file with: horizon test --check-manifest
+team: team-07
+languages: [r]
+build: docker build -t {image} -f starters/r/Dockerfile .
+strategy: Rscript starters/r/strategy.R --data {prices} --out {weights}
+# The starter has no backtester: writing it is your Week 2 build.
+backtest: ./backtest --prices {prices} --weights {weights} --cash {cash} --cost {cost} --out {out}
+engine: Rscript starters/r/engine.R --port {port}
+bot: Rscript starters/r/bot.R --host {host} --port {port}
+reported:
+  bot_summary: results/bot_summary.csv
+  scenario_claims: results/backtest_summary.csv

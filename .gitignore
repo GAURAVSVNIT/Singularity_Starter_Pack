@@ -1,0 +1,33 @@
+# Raw downloads: rebuildable with one command, too big for git
+/data/raw/
+
+# Keys and local settings
+.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# C++ and Rust build output
+/build/
+target/
+*.o
+*.obj
+*.exe
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,62 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  HORIZON: git+https://github.com/GAURAVSVNIT/Singularity_Genesis@f7e89d48a78a9d1c4ebde8fb848b267f6843d3c6
+jobs:
+  manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "$HORIZON"
+      - run: horizon test --check-manifest
+
+  # Checks the starters as shipped. Delete the languages you do not use, and
+  # replace this job with your own unit tests once you change the code.
+  starter:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        language: [python, r, cpp, rust]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "${{ env.HORIZON }}"
+      - if: matrix.language == 'r'
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4"
+          use-public-rspm: true
+      - if: matrix.language == 'r'
+        run: Rscript -e "install.packages('jsonlite')"
+      - if: matrix.language == 'cpp'
+        run: cmake -S starters/cpp -B build && cmake --build build --config Release
+      - if: matrix.language == 'rust'
+        run: cargo build --release --locked --manifest-path starters/rust/Cargo.toml
+      - run: python tests/check_starter.py starters/${{ matrix.language }}/horizon.yaml
+
+  docker:
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, r, cpp, rust]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "$HORIZON"
+      - run: docker build -t starter -f starters/${{ matrix.language }}/Dockerfile .
+      - run: python tests/check_starter.py starters/${{ matrix.language }}/horizon.yaml --image starter

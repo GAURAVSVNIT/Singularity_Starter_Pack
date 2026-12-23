@@ -1,0 +1,7 @@
+# List each folder's VALIDATOR, not the person who builds it: this is who GitHub
+# asks to approve a pull request. Replace the names with GitHub usernames.
+/data/        @validator-of-data
+/backtester/  @validator-of-backtester
+/exchange/    @validator-of-exchange
+/bots/        @validator-of-bots
+/research/    @validator-of-research
