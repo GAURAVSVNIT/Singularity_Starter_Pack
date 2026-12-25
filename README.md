@@ -23,7 +23,7 @@ logic: that part has to be your own work.
 |---|---|
 | `data/`, `backtester/`, `exchange/`, `bots/`, `research/` | One folder per component, each with a README to fill in |
 | `starters/python`, `r`, `cpp`, `rust` | The same small programs in each language |
-| `paper/REPORT.md` | Your paper trading results, in the table layout the mentors check |
+| `paper/` | What to commit each day of paper trading, and the report to fill in |
 | `docs/` | The two specs your programs must follow |
 | `horizon.yaml` | Tells Event Horizon how to run your programs |
 | `VALIDATION.md` | The validation log |
